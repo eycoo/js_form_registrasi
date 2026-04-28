@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Assignment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon: #ec7724;
+            --neon-dim: #f4c579;
+            --dark: #6ca9b4;
+            --surface: #dbd992;
+            --surface2: #eff6d2;
+            --border: #191e1e;
+            --text: #000000;
+            --text-muted: #000000;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            padding: 30px 20px;
+        }
+
+        h1.page-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: var(--neon);
+            letter-spacing: 1px;
+        }
+
+        .section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            max-width: 820px;
+            margin: 0 auto 36px;
+        }
+
+        .section h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--neon);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--neon-dim);
+        }
+
+        select option { background: var(--surface2); }
+
+        .btn {
+            padding: 10px 22px;
+            background: var(--neon);
+            color: #111;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:hover { background: var(--neon-dim); color: #fff; }
+        .btn:active { transform: scale(0.97); }
+
+        /* Autocomplete */
+        .autocomplete-list {
+            position: absolute;
+            top: 100%;
+            left: 0; right: 0;
+            background: var(--surface2);
+            border: 1px solid var(--neon-dim);
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+            z-index: 100;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .autocomplete-list div {
+            padding: 10px 14px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        .autocomplete-list div:hover { background: #333; }
+        .autocomplete-list strong { color: var(--neon); }
+
+        /* Result card */
+        .result-card {
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--neon-dim);
+            display: none;
+        }
+
+        .result-card__head {
+            background: var(--neon);
+            color: #111;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .result-card__body {
+            background: #1f2e1f;
+            color: #a8e6a3;
+            padding: 14px 16px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .result-card__body strong { color: var(--neon); }
+
+        /* JS Exercises */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .exercise-grid { grid-template-columns: 1fr; }
+        }
+
+        .exercise-box {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .exercise-box h3 {
+            font-size: 0.85rem;
+            color: var(--neon);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .exercise-box input {
+            margin-bottom: 8px;
+        }
+
+        .exercise-output {
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: var(--dark);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--neon-dim);
+            min-height: 32px;
+        }
+
+        /* Dropdown dinamis */
+        .dropdown-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .dropdown-row .form-group { flex: 1; }
+
+        .schedule-result {
+            margin-top: 16px;
+            display: none;
+            padding: 12px 16px;
+            background: var(--surface2);
+            border-left: 3px solid var(--neon);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #1f2e1f;
+            color: var(--neon);
+            border: 1px solid var(--neon-dim);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 0.82rem;
+            margin: 2px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: var(--neon);
+            color: #111;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 9999;
+            pointer-events: none;
+            max-width: 320px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<h1 class="page-title"> JavaScript Assignment</h1>
+
+<!-- SECTION 1: FORM REGISTRASI -->
+<div class="section">
+    <h2>1. Form Registrasi Mahasiswa</h2>
+    <form id="regForm" novalidate>
+        <div class="form-group">
+            <label for="namaMhs">Nama Mahasiswa</label>
+            <input type="text" id="namaMhs" placeholder="Ketik nama mahasiswa..." autocomplete="off">
+            <div id="autocomplete-list" class="autocomplete-list"></div>
+        </div>
+        <div class="form-group">
+            <label for="emailMhs">Email Aktif</label>
+            <input type="email" id="emailMhs" placeholder="email@example.com">
+        </div>
+        <div class="form-group">
+            <label for="nim">NIM</label>
+            <input type="text" id="nim" placeholder="Nomor Induk Mahasiswa">
+        </div>
+        <div class="form-group">
+            <label for="matkul">Mata Kuliah</label>
+            <input type="text" id="matkul" placeholder="Nama Mata Kuliah">
+        </div>
+        <div class="form-group">
+            <label for="dosen">Dosen Pengampu</label>
+            <input type="text" id="dosen" placeholder="Nama Dosen">
+        </div>
+        <button class="btn" type="submit">Submit Registrasi</button>
+    </form>
+</div>
+
+<!-- SECTION 2: KODE POS -->
+<div class="section">
+    <h2>2. Pencarian Kode Pos Indonesia</h2>
+    <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:18px;">Pilih wilayah untuk menemukan kode pos.</p>
+
+    <div class="form-group">
+        <label for="provinsi">Provinsi</label>
+        <select id="provinsi">
+            <option value="">-- Pilih Provinsi --</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="kota">Kota / Kabupaten</label>
+        <select id="kota" disabled>
+            <option value="">-- Pilih Kota/Kabupaten --</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="kecamatan">Kecamatan</label>
+        <select id="kecamatan" disabled>
+            <option value="">-- Pilih Kecamatan --</option>
+        </select>
+    </div>
+
+    <button class="btn" id="btnCariPos">Cari Kode Pos</button>
+
+    <div id="hasilPos" class="result-card">
+        <div class="result-card__head" id="namaDaerahHead">Hasil</div>
+        <div class="result-card__body" id="detailDaerahBody"></div>
+    </div>
+</div>
+
+<!-- SECTION 3: LATIHAN JAVASCRIPT -->
+<div class="section">
+    <h2>3. Latihan JavaScript</h2>
+    <div class="exercise-grid">
+
+        <div class="exercise-box">
+            <h3> Konversi Suhu</h3>
+            <label for="suhu-input">Celsius</label>
+            <input type="text" id="suhu-input" placeholder="Masukkan suhu (°C)">
+            <button class="btn" onclick="konversiSuhu()" style="width:100%; margin-top:4px;">Konversi</button>
+            <div class="exercise-output" id="suhu-output">Hasil tampil di sini</div>
+        </div>
+
+        <div class="exercise-box">
+            <h3> Cek Palindrom</h3>
+            <label for="palin-input">Kata</label>
+            <input type="text" id="palin-input" placeholder="Masukkan kata...">
+            <button class="btn" onclick="cekPalindrom()" style="width:100%; margin-top:4px;">Cek</button>
+            <div class="exercise-output" id="palin-output">Hasil tampil di sini</div>
+        </div>
+
+        <div class="exercise-box">
+            <h3> Kalkulator Sederhana</h3>
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+                <input type="text" id="num1" placeholder="Angka 1" style="flex:1;">
+                <select id="operator" style="flex:1;">
+                    <option value="+">+</option>
+                    <option value="-">-</option>
+                    <option value="*">×</option>
+                    <option value="/">÷</option>
+                </select>
+                <input type="text" id="num2" placeholder="Angka 2" style="flex:1;">
+            </div>
+            <button class="btn" onclick="hitung()" style="width:100%;">Hitung</button>
+            <div class="exercise-output" id="kalkulator-output">Hasil tampil di sini</div>
+        </div>
+
+        <div class="exercise-box">
+            <h3> Balik Kata</h3>
+            <label for="balik-input">Kalimat</label>
+            <input type="text" id="balik-input" placeholder="Masukkan kalimat...">
+            <button class="btn" onclick="balikKata()" style="width:100%; margin-top:4px;">Balik</button>
+            <div class="exercise-output" id="balik-output">Hasil tampil di sini</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- SECTION 4: DROPDOWN DINAMIS -->
+<div class="section">
+    <h2>4. Dynamic Dropdown List</h2>
+    <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:18px;">Pilih hari kuliah, lalu pilih jam yang tersedia secara dinamis.</p>
+
+    <div class="dropdown-row">
+        <div class="form-group">
+            <label for="kategoriHari">Hari Kuliah</label>
+            <select id="kategoriHari">
+                <option value="">-- Pilih Hari --</option>
+                <option value="Senin">Senin</option>
+                <option value="Selasa">Selasa</option>
+                <option value="Rabu">Rabu</option>
+                <option value="Kamis">Kamis</option>
+                <option value="Jumat">Jumat</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="kelasKuliah">Jam Kuliah</label>
+            <select id="kelasKuliah">
+                <option value="">-- Pilih Jam --</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="schedule-result" id="scheduleResult"></div>
+</div>
+
+<!-- Toast Notif -->
+<div class="toast" id="toast"></div>
+
+<script>
+    /* ── TOAST HELPER ── */
+    function showToast(msg, duration = 3000) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), duration);
+    }
+
+    /* ── SECTION 1: AUTOCOMPLETE ── */
+    const namaMahasiswa = [
+        "Wijdan Razefi Al Hawwari", "Raditya Akmal", "Fajar Baskoro",
+        "Ahmad Naufal Farras", "Rafli Djanuar Anangsyah", "Faiz Akbar Hizbullah",
+        "Arvito Rajapandya Natlysandro", "Sultan Hamdi Jailani Daulay",
+        "Syauqi Nabil Tasri", "Wayan Raditya Putra", "Joko Widodo",
+        "Prabowo Subianto", "Anies Baswedan", "Ridwan Kamil", "Erick Thohir"
+    ];
+
+    const inputNama = document.getElementById('namaMhs');
+    const listNama  = document.getElementById('autocomplete-list');
+
+    inputNama.addEventListener('input', function () {
+        listNama.innerHTML = '';
+        const val = this.value.trim();
+        if (!val) return;
+
+        const matches = namaMahasiswa.filter(n =>
+            n.toLowerCase().startsWith(val.toLowerCase())
+        );
+
+        matches.forEach(nama => {
+            const div = document.createElement('div');
+            div.innerHTML = `<strong>${nama.substring(0, val.length)}</strong>${nama.substring(val.length)}`;
+            div.addEventListener('click', () => {
+                inputNama.value = nama;
+                listNama.innerHTML = '';
+            });
+            listNama.appendChild(div);
+        });
+    });
+
+    document.addEventListener('click', e => {
+        if (e.target !== inputNama) listNama.innerHTML = '';
+    });
+
+    document.getElementById('regForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const nama  = inputNama.value.trim();
+        const email = document.getElementById('emailMhs').value.trim();
+        const nim   = document.getElementById('nim').value.trim();
+        const mk    = document.getElementById('matkul').value.trim();
+        const dsn   = document.getElementById('dosen').value.trim();
+
+        if (!nama)  { showToast('⚠ Nama mahasiswa harus diisi!'); return; }
+        if (!email) { showToast('⚠ Email tidak boleh kosong!');   return; }
+        if (!nim)   { showToast('⚠ NIM harus diisi!');            return; }
+        if (!mk)    { showToast('⚠ Mata kuliah harus diisi!');    return; }
+        if (!dsn)   { showToast('⚠ Nama dosen harus diisi!');     return; }
+
+        showToast(`Registrasi berhasil! Halo, ${nama}`);
+        this.reset();
+    });
+
+
+    /* ── SECTION 2: KODE POS ── */
+    const dataWilayah = {
+        "Jawa Timur": {
+            "Surabaya": {
+                "Sukolilo": "60111", "Gubeng": "60281",
+                "Wonokromo": "60286", "Rungkut": "60293", "Mulyorejo": "60115"
+            },
+            "Lamongan": { "Paciran": "62264", "Brondong": "62263", "Babat": "62271" },
+            "Malang": { "Lowokwaru": "65141", "Blimbing": "65126", "Kedungkandang": "65138" }
+        },
+        "Jawa Tengah": {
+            "Semarang": { "Tembalang": "50275", "Banyumanik": "50269", "Gajahmungkur": "50232" },
+            "Solo": { "Laweyan": "57141", "Serengan": "57155", "Jebres": "57126" }
+        },
+        "DKI Jakarta": {
+            "Jakarta Selatan": { "Kebayoran Baru": "12110", "Cilandak": "12430", "Pasar Minggu": "12520" },
+            "Jakarta Pusat": { "Gambir": "10110", "Menteng": "10310", "Tanah Abang": "10250" }
+        },
+        "Jawa Barat": {
+            "Bandung": { "Coblong": "40132", "Cicendo": "40172", "Sukasari": "40152" },
+            "Bekasi": { "Bekasi Timur": "17113", "Bekasi Barat": "17134", "Bekasi Utara": "17123" }
+        }
+    };
+
+    const selProv = document.getElementById('provinsi');
+    const selKota = document.getElementById('kota');
+    const selKec  = document.getElementById('kecamatan');
+
+    Object.keys(dataWilayah).forEach(p => {
+        selProv.appendChild(new Option(p, p));
+    });
+
+    selProv.addEventListener('change', function () {
+        selKota.length = 1; selKec.length = 1;
+        selKota.disabled = true; selKec.disabled = true;
+        document.getElementById('hasilPos').style.display = 'none';
+
+        if (this.value) {
+            selKota.disabled = false;
+            Object.keys(dataWilayah[this.value]).forEach(k => {
+                selKota.appendChild(new Option(k, k));
+            });
+        }
+    });
+
+    selKota.addEventListener('change', function () {
+        selKec.length = 1; selKec.disabled = true;
+        document.getElementById('hasilPos').style.display = 'none';
+
+        if (this.value) {
+            selKec.disabled = false;
+            const prov = selProv.value;
+            Object.keys(dataWilayah[prov][this.value]).forEach(k => {
+                selKec.appendChild(new Option(k, k));
+            });
+        }
+    });
+
+    document.getElementById('btnCariPos').addEventListener('click', function () {
+        const prov = selProv.value, kota = selKota.value, kec = selKec.value;
+        const divHasil = document.getElementById('hasilPos');
+
+        if (prov && kota && kec) {
+            const kodePos = dataWilayah[prov][kota][kec];
+            document.getElementById('namaDaerahHead').textContent = `📍 ${kec}, ${kota}`;
+            document.getElementById('detailDaerahBody').innerHTML =
+                `Kode Pos: <strong>${kodePos}</strong><br>
+                 Kecamatan: ${kec}<br>
+                 Kota/Kabupaten: ${kota}<br>
+                 Provinsi: ${prov}`;
+            divHasil.style.display = 'block';
+        } else {
+            showToast('⚠ Lengkapi Provinsi, Kota, dan Kecamatan terlebih dahulu.');
+        }
+    });
+
+
+    /* ── SECTION 3: LATIHAN JS ── */
+    function konversiSuhu() {
+        const c = parseFloat(document.getElementById('suhu-input').value);
+        const out = document.getElementById('suhu-output');
+        if (isNaN(c)) { out.textContent = 'Masukkan angka yang valid.'; return; }
+        const f = (c * 9/5 + 32).toFixed(2);
+        const k = (c + 273.15).toFixed(2);
+        out.textContent = `${c}°C = ${f}°F = ${k}K`;
+    }
+
+    function cekPalindrom() {
+        const raw = document.getElementById('palin-input').value.trim();
+        const out = document.getElementById('palin-output');
+        if (!raw) { out.textContent = 'Masukkan sebuah kata.'; return; }
+        const bersih = raw.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const isPalin = bersih === bersih.split('').reverse().join('');
+        out.textContent = isPalin
+            ? `"${raw}" adalah PALINDROM `
+            : `"${raw}" BUKAN palindrom `;
+    }
+
+    function hitung() {
+        const n1 = parseFloat(document.getElementById('num1').value);
+        const n2 = parseFloat(document.getElementById('num2').value);
+        const op = document.getElementById('operator').value;
+        const out = document.getElementById('kalkulator-output');
+
+        if (isNaN(n1) || isNaN(n2)) { out.textContent = 'Masukkan dua angka valid.'; return; }
+        if (op === '/' && n2 === 0) { out.textContent = 'Tidak bisa dibagi nol!'; return; }
+
+        const ops = { '+': n1+n2, '-': n1-n2, '*': n1*n2, '/': n1/n2 };
+        const sym = { '+':'+', '-':'-', '*':'×', '/':'÷' };
+        out.textContent = `${n1} ${sym[op]} ${n2} = ${parseFloat(ops[op].toFixed(6))}`;
+    }
+
+    function balikKata() {
+        const kata = document.getElementById('balik-input').value.trim();
+        const out  = document.getElementById('balik-output');
+        if (!kata) { out.textContent = 'Masukkan kalimat terlebih dahulu.'; return; }
+        const hasil = kata.split(' ').reverse().join(' ');
+        out.textContent = hasil;
+    }
+
+
+    /* ── SECTION 4: DROPDOWN DINAMIS ── */
+    const dataJadwal = {
+        "Senin":  ["07.00 - 09.00", "10.00 - 12.00", "13.00 - 15.00", "15.00 - 17.00"],
+        "Selasa": ["07.00 - 09.00", "10.00 - 12.00", "13.00 - 16.00"],
+        "Rabu":   ["10.00 - 12.00", "13.00 - 17.00"],
+        "Kamis":  ["07.00 - 09.00", "10.00 - 12.00", "13.00 - 15.00", "15.00 - 17.00"],
+        "Jumat":  ["07.00 - 09.00", "13.00 - 15.00", "16.00 - 17.00"],
+    };
+
+    const selHari  = document.getElementById('kategoriHari');
+    const selJam   = document.getElementById('kelasKuliah');
+    const schedRes = document.getElementById('scheduleResult');
+
+    selHari.addEventListener('change', function () {
+        selJam.innerHTML = '<option value="">-- Pilih Jam --</option>';
+        schedRes.style.display = 'none';
+
+        if (this.value && dataJadwal[this.value]) {
+            dataJadwal[this.value].forEach(j => selJam.appendChild(new Option(j, j)));
+        }
+    });
+
+    selJam.addEventListener('change', function () {
+        if (selHari.value && this.value) {
+            schedRes.style.display = 'block';
+            schedRes.innerHTML = `Jadwal terpilih: <span class="tag">${selHari.value}</span> <span class="tag">${this.value}</span>`;
+        } else {
+            schedRes.style.display = 'none';
+        }
+    });
+</script>
+</body>
+</html>
